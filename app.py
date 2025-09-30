@@ -5,7 +5,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from sqlalchemy import func, desc
 
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///c:/Users/Ankur Rana/OneDrive/Desktop/missing person detection using ml/instance/missing_persons.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///instance/missing_persons.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 app.secret_key = "supersecretkey"  # 🔐 Change this in production
 db = SQLAlchemy(app)
@@ -226,4 +226,4 @@ def add_last_seen():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)
