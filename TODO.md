@@ -1,0 +1,3 @@
+- [x] Update app.py /api/add_last_seen endpoint to expect and filter by person_name instead of image_path
+- [x] Update main.py payload in send_last_seen_info to send "person_name": name
+- [x] Add retry logic in send_last_seen_info for connection errors (up to 3 retries with 2s delay)
